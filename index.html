@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para vos</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; font-family: system-ui, -apple-system, sans-serif; }
+
+    #pantalla-inicio {
+      position: fixed; inset: 0; background: #fff;
+      display: grid; place-items: center; z-index: 99;
+    }
+    #btn-entrar {
+      background: #111; color: #fff; border: none;
+      padding: 16px 38px; border-radius: 999px; font-size: 1.1rem; font-weight: 700; cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    #escena { position: fixed; inset: 0; width: 100%; height: 100%; background: #24143b; }
+    canvas { width: 100%; height: 100%; display: block; }
+
+    #btn-ir-carta {
+      position: fixed; bottom: 20px; right: 20px; z-index: 20;
+      background: linear-gradient(135deg, #ffd447, #f59e0b); color: #1d1404; border: none; border-radius: 999px;
+      padding: 13px 24px; font-size: 0.95rem; font-weight: 700; cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35); max-width: calc(100vw - 40px);
+    }
+
+    #pantalla-carta {
+      position: fixed; inset: 0; z-index: 50; display: none; place-items: center;
+      padding: 16px; background: rgba(10,8,5,0.72); backdrop-filter: blur(8px);
+    }
+    .hoja {
+      width: min(560px, 100%); max-height: 82dvh; display: flex; flex-direction: column;
+      border-radius: 22px; background: #fbf5e6; border: 1px solid rgba(212,163,73,0.45);
+      color: #2d241b; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    }
+    .hoja-cuerpo { padding: 26px 24px 12px; overflow-y: auto; -webkit-overflow-scrolling: touch; text-align: left; }
+    .saludo { font-family: Georgia, "Times New Roman", serif; font-size: 1.55rem; color: #8a5a10; font-weight: 700; margin-bottom: 16px; }
+    .hoja-cuerpo p { font-size: 1.02rem; line-height: 1.8; margin-bottom: 16px; color: #33291e; }
+    .hoja-cuerpo p.cierre { margin-top: 20px; margin-bottom: 8px; font-weight: 700; color: #5c3d0c; }
+    .hoja-pie { padding: 14px 20px 18px; border-top: 1px solid rgba(160,125,65,0.18); background: #f6eedb; text-align: center; }
+    #btn-volver-campo {
+      background: #2d241b; color: #fbf5e6; border: none; border-radius: 999px;
+      padding: 12px 26px; font-size: 0.95rem; font-weight: 700; cursor: pointer;
+    }
+
+    @media (max-width: 480px) {
+      #btn-ir-carta { left: 16px; right: 16px; bottom: 18px; max-width: none; font-size: 0.9rem; padding: 12px 18px; text-align: center; }
+      .hoja-cuerpo { padding: 22px 18px 10px; }
+      .hoja-cuerpo p { font-size: 0.98rem; line-height: 1.75; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="pantalla-inicio">
+    <button id="btn-entrar" type="button" onclick="document.getElementById('pantalla-inicio').style.display='none'">Click aquí</button>
+  </div>
+
+  <div id="escena">
+    <canvas id="campo"></canvas>
+    <button id="btn-ir-carta" type="button" onclick="document.getElementById('pantalla-carta').style.display='grid'; document.getElementById('hoja-scroll').scrollTop=0">Gonza te ha dejado una carta, click para que lo leas</button>
+  </div>
+
+  <div id="pantalla-carta">
+    <div class="hoja">
+      <div class="hoja-cuerpo" id="hoja-scroll">
+        <div class="saludo">Nayhe:</div>
+        <p>No sé muy bien cómo empezar esta carta, tampoco sé si voy a encontrar las palabras correctas para expresar todo lo que siento. Pero creo que hay cosas que uno necesita decir, aunque cueste un poco hacerlo.</p>
+        <p>Ya pasó más de un año desde que nos conocemos y, si me pongo a recordar todo lo que compartimos, fueron muchas cosas. Nos contamos de todo, nos reímos, nos burlamos juntos, compartimos momentos lindos y también algunos momentos difíciles. Vos me viste llorar y yo también intenté estar para vos cuando las cosas no estaban siendo fáciles.</p>
+        <p>Quiero que sepas que siempre te consideré una persona increíble. Y no solamente porque me gustabas, sino por todo lo que sos. Siempre admiré tu inteligencia, tu manera de hacer las cosas, tus ocurrencias, tus pensamientos, tus manualidades y esa forma que tenés de afrontar tantas responsabilidades. A veces me ponía a pensar en todas las cosas que tenías encima, el trabajo, la facultad, los proyectos, los exámenes y la catequesis, y aun así seguías dando lo mejor de vos.</p>
+        <p>También tuve la oportunidad de conocer un poquito a tu familia, esas personas que te abren las puertas de su casa y te reciben con tanto cariño. Y creo que ya entiendo de dónde sacaste muchas de esas actitudes tan lindas que tenés.</p>
+        <p>No voy a negar lo que sentí por vos. Me gustabas muchísimo, Nayhe. Y si soy sincero, yo quería que fueras vos. Muchas veces me imaginé cómo sería compartir algo más contigo, conocerte todavía más y poder construir algo bonito juntos. Pero también sé que no estábamos en el mismo lugar, que vos tenías tus propias cosas, tus prioridades y que no estabas buscando una relación. Me costó aceptarlo, quizás mucho más de lo que debería, pero entendí que no puedo seguir aferrándome a algo que no puede suceder.</p>
+        <p>Quiero agradecerte también por algo que quizás nunca te dije como corresponde. Gracias por acercarme nuevamente a la parroquia, por acercarme a la catequesis de niños y, sobre todo, por acercarme más a Dios. Quizás vos no te das cuenta de lo que eso significó para mí, pero fue algo muy importante. Me permitiste conocer y vivir cosas que hoy tienen un lugar especial en mi vida. Por eso, eternamente voy a estar agradecido contigo. Y aunque nuestros caminos algún día tomen direcciones diferentes, eso que me ayudaste a descubrir me lo llevo conmigo.</p>
+        <p>Tampoco me voy a olvidar de tu cumpleaños, de aquella sorpresa que venía preparando desde hacía semanas, de la cena, de los girasoles que tanto te gustan y de aquella cadena de Rapunzel. Recuerdo perfectamente los nervios que tenía cuando te entregué las flores jajaja. Quizás fueron detalles pequeños, pero para mí significaron muchísimo. Era la primera vez que hacía tantas cosas por alguien de esa manera y solamente quería verte feliz.</p>
+        <p>No te escribo para que cambies de opinión, tampoco para hacerte sentir mal ni para que te sientas responsable de lo que siento. Simplemente creo que llegó el momento de aceptar las cosas y dejar de esperar algo que quizás nunca suceda.</p>
+        <p>Me quedo con los recuerdos, con las risas, con las conversaciones y con todo lo bueno que compartimos. No quiero recordar esta historia con tristeza o resentimiento. Fuiste alguien muy importante para mí y eso no va a cambiar simplemente porque hoy esté intentando tomar otro camino.</p>
+        <p>Espero que sigas cumpliendo cada uno de tus proyectos, que te vaya bien en tu trabajo, en la facultad, en la parroquia y en todo lo que te propongas. No pierdas esa manera tan tuya de hacer las cosas, tus locuras y todas esas cualidades que te hacen ser quien sos.</p>
+        <p>Yo también tengo muchas cosas por delante, sueños que cumplir, una carrera que terminar y una vida que seguir construyendo. Y quiero aprender a darme a mí mismo el mismo cariño que tantas veces quise darle a otra persona.</p>
+        <p>No sé qué nos depare el futuro, ni si dentro de un tiempo volveremos a hablar como antes, pero sí sé que agradezco haberte conocido.</p>
+        <p>Gracias por todo, Nayhe. Por lo que compartimos, por lo que aprendí y por haber sido parte de una etapa que, aunque no terminó como yo hubiera querido, siempre voy a recordar con cariño.</p>
+        <p>Te deseo lo mejor, de corazón. Que Dios te acompañe, te cuide y te permita cumplir cada uno de tus sueños.</p>
+        <p class="cierre">Cuídate mucho, Nayhe. ❤️</p>
+      </div>
+      <div class="hoja-pie">
+        <button id="btn-volver-campo" type="button" onclick="document.getElementById('pantalla-carta').style.display='none'">Volver al campo</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const c = document.getElementById("campo"), ctx = c.getContext("2d");
+    let w = 0, h = 0, t = 0, flores = [], items = [], humo = [];
+    const piso = x => h * (0.60 + 0.06 * Math.sin((x / (w || 1)) * 4));
+
+    function rrect(x, y, rw, rh, r) {
+      const rad = Math.min(r, rw / 2, rh / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.arcTo(x + rw, y, x + rw, y + rh, rad);
+      ctx.arcTo(x + rw, y + rh, x, y + rh, rad);
+      ctx.arcTo(x, y + rh, x, y, rad);
+      ctx.arcTo(x, y, x + rw, y, rad);
+      ctx.closePath();
+    }
+
+    function reset() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      w = innerWidth; h = innerHeight;
+      c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const cant = Math.max(26, Math.floor(w / 44));
+      flores = Array.from({ length: cant }, (_, i) => {
+        const p = Math.random();
+        const x = (i / cant) * w + (Math.random() - 0.5) * 55;
+        const baseY = piso(x) + p * (h - piso(x) + 20);
+        return { x, baseY, alt: 70 + p * 125, r: 14 + p * 20, f: Math.random() * 6 };
+      }).sort((a, b) => a.baseY - b.baseY);
+
+      const cols = ["#e63946", "#ff9f1c", "#ffbe0b", "#2a9d8f", "#a855f7"];
+      const tipos = ["mogul","coca","cafe","mogul","coca","cafe","mogul","coca","cafe","mogul","coca","cafe","mogul","coca","cafe"];
+      let mIdx = 0;
+      items = tipos.map((tipo, i) => ({
+        tipo,
+        x: ((i + 0.5) / tipos.length) * (w - 90) + 45 + (Math.random() - 0.5) * 18,
+        y: h * (i % 2 === 0 ? 0.16 + Math.random() * 0.1 : 0.31 + Math.random() * 0.11),
+        s: 0.85 + Math.random() * 0.25,
+        f: i * 0.85,
+        col: tipo === "mogul" ? cols[mIdx++ % cols.length] : "#fff",
+        rot: (Math.random() - 0.5) * 0.22
+      }));
+
+      humo = Array.from({ length: 16 }, () => ({
+        dx: (Math.random() - 0.5) * 85,
+        dy: Math.random() * 105,
+        r: 8 + Math.random() * 12,
+        v: 0.45 + Math.random() * 0.5
+      }));
+    }
+
+    function drawMogul(x, y, s, col, rot) {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+      ctx.fillStyle = col;
+      ctx.beginPath(); ctx.arc(-9, -18, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(9, -18, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(0, -10, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(0, 8, 12, 13, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(-13, 4, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(13, 4, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(-6, 20, 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(6, 20, 5.5, 0, Math.PI * 2); ctx.fill();
+      // Ojitos y brillo de gomita
+      ctx.fillStyle = "#1c1917";
+      ctx.beginPath(); ctx.arc(-4, -11, 1.5, 0, Math.PI * 2); ctx.arc(4, -11, 1.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,0.48)";
+      ctx.beginPath(); ctx.ellipse(-5, -15, 2.2, 3.8, -0.4, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    function drawCoca(x, y, s, rot) {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+      ctx.fillStyle = "#220c05";
+      ctx.beginPath();
+      ctx.moveTo(-4.5, -33); ctx.lineTo(4.5, -33);
+      ctx.bezierCurveTo(5, -23, 10.5, -17, 11.5, -9);
+      ctx.bezierCurveTo(12.5, -1, 8.5, 4, 8.5, 9);
+      ctx.bezierCurveTo(8.5, 14, 12, 20, 11.5, 29);
+      ctx.quadraticCurveTo(11, 34, 0, 34);
+      ctx.quadraticCurveTo(-11, 34, -11.5, 29);
+      ctx.bezierCurveTo(-12, 20, -8.5, 14, -8.5, 9);
+      ctx.bezierCurveTo(-8.5, 4, -12.5, -1, -11.5, -9);
+      ctx.bezierCurveTo(-10.5, -17, -5, -23, -4.5, -33);
+      ctx.closePath(); ctx.fill();
+
+      ctx.strokeStyle = "rgba(255,235,220,0.32)"; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = "#d90429"; rrect(-5.5, -37, 11, 5, 1.5); ctx.fill();
+      ctx.fillStyle = "#d90429";
+      ctx.beginPath();
+      ctx.moveTo(-10.8, -6); ctx.lineTo(10.8, -6);
+      ctx.bezierCurveTo(10.2, -1, 8.7, 3.5, 8.7, 7); ctx.lineTo(-8.7, 7);
+      ctx.bezierCurveTo(-8.7, 3.5, -10.2, -1, -10.8, -6);
+      ctx.closePath(); ctx.fill();
+
+      ctx.strokeStyle = "rgba(255,255,255,0.88)"; ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.moveTo(-8.6, 4.5); ctx.quadraticCurveTo(0, 1.5, 8.6, 4); ctx.stroke();
+      ctx.fillStyle = "#fff"; ctx.font = "italic bold 4.6px Georgia, serif"; ctx.textAlign = "center";
+      ctx.fillText("Coca-Cola", 0, 1.2);
+      ctx.fillStyle = "rgba(255,255,255,0.28)";
+      ctx.beginPath(); ctx.ellipse(-6.3, -12, 1.6, 7, 0.15, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(-6.6, 19, 1.5, 8, -0.05, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    function drawCafe(x, y, s, rot) {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+      // Vapor animado
+      ctx.strokeStyle = "rgba(255,255,255,0.75)"; ctx.lineWidth = 2; ctx.lineCap = "round";
+      for (let k = -1; k <= 1; k++) {
+        const wave = Math.sin(t * 3 + k) * 3.5;
+        ctx.beginPath();
+        ctx.moveTo(k * 6.5, -15);
+        ctx.quadraticCurveTo(k * 6.5 + wave, -24, k * 6.5 - wave * 0.6, -33);
+        ctx.stroke();
+      }
+      // Asa
+      ctx.strokeStyle = "#f8f9fa"; ctx.lineWidth = 3.8;
+      ctx.beginPath(); ctx.arc(15, 0, 7.5, -Math.PI / 2, Math.PI / 2); ctx.stroke();
+      // Taza
+      ctx.fillStyle = "#f8f9fa"; rrect(-15, -11, 30, 24, 6); ctx.fill();
+      // Café adentro
+      ctx.fillStyle = "#4a2c18";
+      ctx.beginPath(); ctx.ellipse(0, -11, 13, 3.8, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    function drawParrilla() {
+      const px = Math.max(125, w * 0.22), py = h - 72;
+
+      // Humito
+      for (const s of humo) {
+        s.dy += s.v;
+        if (s.dy > 115) { s.dy = 0; s.dx = (Math.random() - 0.5) * 85; }
+        const alpha = (1 - s.dy / 115) * 0.32;
+        ctx.fillStyle = `rgba(245,245,245,${alpha})`;
+        ctx.beginPath();
+        ctx.arc(px + s.dx + Math.sin(t + s.dy * 0.05) * 10, py - 24 - s.dy, s.r + s.dy * 0.07, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Patas
+      ctx.strokeStyle = "#222"; ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(px - 65, py + 12); ctx.lineTo(px - 75, py + 76);
+      ctx.moveTo(px + 65, py + 12); ctx.lineTo(px + 75, py + 76);
+      ctx.stroke();
+
+      // Base de carbón
+      ctx.fillStyle = "#1b1b1b"; rrect(px - 76, py - 4, 152, 26, 6); ctx.fill();
+
+      // Brasas encendidas
+      for (let i = -56; i <= 56; i += 22) {
+        const brillo = 0.65 + Math.sin(t * 5 + i) * 0.25;
+        ctx.fillStyle = `rgba(255, ${110 + Math.floor(brillo * 70)}, 20, ${brillo})`;
+        ctx.beginPath(); ctx.arc(px + i, py - 3, 9, Math.PI, 0); ctx.fill();
+      }
+
+      // Rejilla
+      ctx.strokeStyle = "#a3a3a3"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(px - 78, py - 8); ctx.lineTo(px + 78, py - 8); ctx.stroke();
+
+      // Cortes de asado paraguayo
+      const cortes = [
+        { dx: -44, rw: 36, rh: 16, col: "#6b2d18" },
+        { dx: -2, rw: 40, rh: 18, col: "#7c3219" },
+        { dx: 42, rw: 34, rh: 15, col: "#5e2613" }
+      ];
+      for (const ct of cortes) {
+        ctx.fillStyle = ct.col; rrect(px + ct.dx - ct.rw / 2, py - 10 - ct.rh, ct.rw, ct.rh, 7); ctx.fill();
+        ctx.fillStyle = "rgba(255,224,180,0.55)";
+        ctx.fillRect(px + ct.dx - ct.rw / 2 + 5, py - 10 - ct.rh + 4, 6, ct.rh - 8);
+      }
+    }
+
+    function draw() {
+      t += 0.02;
+      const g = ctx.createLinearGradient(0, 0, 0, h * 0.75);
+      g.addColorStop(0, "#24143b"); g.addColorStop(0.32, "#6d2e46"); g.addColorStop(0.62, "#d15c45"); g.addColorStop(0.86, "#f39c4c"); g.addColorStop(1, "#ffe599");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+
+      const solX = w * 0.78, solY = h * 0.54;
+      const glow = ctx.createRadialGradient(solX, solY, 10, solX, solY, Math.max(w, h) * 0.35);
+      glow.addColorStop(0, "rgba(255,248,200,0.95)"); glow.addColorStop(0.35, "rgba(255,198,92,0.35)"); glow.addColorStop(1, "rgba(255,198,92,0)");
+      ctx.fillStyle = glow; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#fff3b0"; ctx.beginPath(); ctx.arc(solX, solY, Math.min(w, h) * 0.08, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = "#243d29";
+      ctx.beginPath(); ctx.moveTo(0, h);
+      for (let x = 0; x <= w; x += 30) ctx.lineTo(x, piso(x));
+      ctx.lineTo(w, h); ctx.closePath(); ctx.fill();
+
+      for (const f of flores) {
+        const sway = Math.sin(t + f.f) * 7, cy = f.baseY - f.alt;
+        ctx.strokeStyle = "#2d6a4f"; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(f.x, f.baseY + 8); ctx.quadraticCurveTo(f.x + sway * 0.4, f.baseY - f.alt * 0.5, f.x + sway, cy); ctx.stroke();
+        ctx.save(); ctx.translate(f.x + sway, cy);
+        for (let k = 0; k < 14; k++) {
+          ctx.rotate(Math.PI / 7);
+          ctx.fillStyle = k % 2 ? "#ffb703" : "#ffd166";
+          ctx.beginPath(); ctx.ellipse(0, -f.r * 1.1, f.r * 0.32, f.r * 0.65, 0, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = "#4a2c18"; ctx.beginPath(); ctx.arc(0, 0, f.r * 0.58, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+
+      drawParrilla();
+
+      for (const it of items) {
+        const y = it.y + Math.sin(t + it.f) * 12;
+        const rot = it.rot + Math.sin(t * 0.8 + it.f) * 0.07;
+        if (it.tipo === "mogul") drawMogul(it.x, y, it.s, it.col, rot);
+        else if (it.tipo === "coca") drawCoca(it.x, y, it.s, rot);
+        else drawCafe(it.x, y, it.s, rot);
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    addEventListener("resize", reset);
+    reset(); draw();
+  </script>
+</body>
+</html>
